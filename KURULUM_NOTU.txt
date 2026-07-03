@@ -1,0 +1,26 @@
+Tarife Ezberleme Programı 01-99 - PWA / Offline Paket
+=====================================================
+
+Bu paket, mevcut Tarife Ezberleme Programı'nın iPhone ana ekranına eklenebilir PWA sürümüdür.
+
+Dosyalar:
+- index.html: Ana uygulama dosyası
+- manifest.webmanifest: Ana ekran adı, tema rengi ve ikon tanımları
+- service-worker.js: Uygulama dosyalarını offline cache'e alan dosya
+- assets/: iPhone / PWA ikonları
+- tarife_soru_havuzu_01_99_otomatik_sonraki.json: Soru havuzu yedeği
+
+Önemli not:
+Tam offline PWA cache'in çalışması için uygulamanın ilk açılışta HTTPS üzerinden servis edilmesi gerekir.
+Sadece dosyayı iPhone'da 'file://' gibi yerel dosya olarak açmak service worker cache'i çalıştırmayabilir.
+
+Kurulum mantığı:
+1. Bu klasörü HTTPS destekli basit bir statik hostinge koyun. Örnek: GitHub Pages, Netlify, Vercel veya kendi HTTPS sunucunuz.
+2. iPhone'da Safari ile index.html adresini açın.
+3. Paylaş > Ana Ekrana Ekle deyin.
+4. Uygulamayı bir kere açıp tamamen yüklenmesini bekleyin.
+5. Sonraki açılışlarda ikon üzerinden, internet yokken de çalışması gerekir.
+
+Güncelleme notu:
+İleride soru havuzu veya HTML değişirse service-worker.js içindeki CACHE_NAME değerini artırmak iyi olur.
+Örnek: tarife-ezber-01-99-pwa-v2
